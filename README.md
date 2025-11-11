@@ -9,14 +9,14 @@ The EstimStableSDE package provides tools for estimating the drift and diffusion
 
 🔁 Regression-based approach combined with a recursive estimation of the characteristic function for diffusion parameters.
 
-🧮 Theoretical guarantees: under suitable regularity conditions, the recursive estimators are consistent and satisfy a Central Limit Theorem (CLT).
+🧮 Theoretical guarantees: under suitable regularity conditions, the recursive estimators are consistent and we quantify the error distribution.
 
 🎯 Bias reduction: achieves significant bias reduction compared to classical estimators such as Nadaraya–Watson and local linear estimators.
 
-🧩 Robust performance across various sampling schemes, regardless of whether the kernel function is symmetric or not.
+🧩 Access performance across various sampling schemes and  kernel functions.
 
 🧠 Theoretical Background
 
-The methods implemented in EstimStableSDE are designed for SDEs driven by α-stable processes, where traditional Gaussian-based estimation techniques fail to capture heavy-tailed or asymmetric dynamics.
-By combining recursive algorithms with kernel smoothing, the package enables efficient online estimation and analysis of non-Gaussian stochastic dynamics.
+The methods implemented in EstimStableSDE are designed for SDEs driven by stable processes, where traditional Gaussian-based estimation techniques fail to capture heavy-tailed or asymmetric dynamics.
+By combining recursive algorithms with kernel smoothing, the package enables efficient  estimation and analysis of such  non-Gaussian  stable stochastic dynamics.
 
