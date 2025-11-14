@@ -2,6 +2,7 @@
 🔍 Overview
 
 The EstimStableSDE package provides tools for estimating the drift and diffusion parameters of stochastic differential equations (SDEs) driven by a stable process observed at discrete time points.
+🌋 For more details, see : Gilles Christ Dansou, Solym M. Manou-Abi and Yousri Slaoui (2025). On recursive kernel estimation for stable-driven stochastic differential equations.
 
 ⚙️ Main Features
 
