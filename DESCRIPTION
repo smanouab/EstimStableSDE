@@ -2,8 +2,8 @@ Package: EstimStableSDE
 Title: Parameter Estimation for Stable-Driven Stochastic Differential Equations
 Version: 0.0.0.9000
 Authors@R: 
-    person("Gilles-Christ", "Dansou", email = "nonvignon.dansou@univ-poitiers.fr", role = c("aut")),
     person("Solym M.", "Manou-Abi", email = "solym.manou.abi@univ-poitiers.fr", role = c("aut", "cre")),
+    person("Gilles-Christ", "Dansou", email = "nonvignon.dansou@univ-poitiers.fr", role = c("aut")),
     person("Yousri", "Slaoui", email = "yousri.slaoui@univ-poitiers.fr", role = c("aut"))
 Description: This package provides tools for estimating the drift and diffusion parameters of stochastic differential equations (SDEs) 
     driven by a stable process observed at discrete time points. 
