@@ -5,7 +5,7 @@ simulate_and_estimate <- function(T, n = 500, alpha = 1.7, beta = 0, gamma = 1, 
   
   if (is.null(dt)) dt <- T / n
   
-  # 1. Simulation du processus tronqué
+  # 1. Simulation du processus
   X_traj <- Euler_scheme(
     b_fun = drift, sigma_fun = sig, alpha = alpha, beta = beta,
     gamma = gamma, loc = loc, N = n, start = 0, stop = T, x0 = x0,
@@ -41,4 +41,5 @@ simulate_and_estimate <- function(T, n = 500, alpha = 1.7, beta = 0, gamma = 1, 
   
   list(T = T, estim_params = estim_params, rho = rho)
 }
+
 
