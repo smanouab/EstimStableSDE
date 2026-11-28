@@ -1,6 +1,6 @@
 # EstimStableSDE
 
-Simulation and nonparametric estimation for stochastic differential
+Nonparametric estimation for stochastic differential
 equations (SDEs) driven by an alpha-stable Levy process,
 
     dX_t = b(X_t) dt + rho * phi(X_{t-}) dZ_t,    1 < alpha < 2,
