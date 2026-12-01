@@ -1,4 +1,5 @@
 📘 Non Parametric  Estimation for Stable-Driven Stochastic Differential Equations
+
 🔍 Overview
 
 The EstimStableSDE package provides tools for estimating the drift and diffusion parameters of stochastic differential equations (SDEs) driven by a stable process observed at discrete time points.
