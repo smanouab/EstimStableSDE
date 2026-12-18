@@ -1,24 +1,63 @@
-📘 Non Parametric  Estimation for Stable-Driven Stochastic Differential Equations
+# EstimStableSDE
 
-🔍 Overview
+Simulation and nonparametric estimation for stochastic differential
+equations (SDEs) driven by an alpha-stable Levy process,
 
-The EstimStableSDE package provides tools for estimating the drift and diffusion parameters of stochastic differential equations (SDEs) driven by a stable process observed at discrete time points.
-🌋 For more details, see : Gilles Christ Dansou, Solym M. Manou-Abi and Yousri Slaoui (Preprint 2026). Nonparametric Recursive Estimation for Stable-Driven Stochastic Differential Equations.
+    dX_t = b(X_t) dt + rho * phi(X_{t-}) dZ_t,    1 < alpha < 2,
 
-⚙️ Main Features
+observed at discrete times with step `Delta_n = n^(-d)`.
 
-📈 Recursive kernel estimator for the drift coefficient.
+## Main features
 
-🔁 Regression-based approach combined with a recursive estimation of the characteristic function for diffusion parameters.
+* `rstable_process()` and `Euler_scheme()`: simulation of the stable noise
+  and of the solution of the SDE (Euler scheme, increments never truncated).
+* `recursive_drift()`: recursive kernel estimator of the drift `b`, with
+  `kernel_drift_batch()` (Nadaraya-Watson) as a benchmark.
+* `make_euler_residuals()` and `estimate_stable_noise()`: estimation of the
+  stability index, skewness and scale of the noise by regression on the
+  empirical or recursive characteristic function of the Euler residuals.
+* `drift_rmse_study()` and `stable_parameters_study()`: Monte Carlo studies
+  of the estimation errors for several sample sizes and sampling steps.
 
-🧮 Theoretical guarantees: under suitable regularity conditions, the recursive estimators are consistent and we quantify the error distribution.
+## Installation
 
-🎯 Bias reduction: achieves significant bias reduction compared to classical estimators such as Nadaraya–Watson and local linear estimators.
+```r
+# Released version
+install.packages("EstimStableSDE")
 
-🧩 Access performance across various sampling schemes and  kernel functions.
+# Development version
+# install.packages("remotes")
+remotes::install_github("smanouab/EstimStableSDE")
+```
 
-🧠 Theoretical Background
+## Example
 
-The methods implemented in EstimStableSDE are designed for SDEs driven by stable processes, where traditional Gaussian-based estimation techniques fail to capture heavy-tailed or asymmetric dynamics.
-By combining recursive algorithms with kernel smoothing, the package enables efficient  estimation and analysis of such  non-Gaussian  stable stochastic dynamics.
+```r
+library(EstimStableSDE)
 
+b_true <- function(x) -2.5 * x + 0.25 * sin(2 * pi * x)
+phi    <- function(x) 1 + 0.35 * tanh(x)
+n <- 2000; d <- 0.55; a <- 0.18
+
+sim <- Euler_scheme(drift = function(x, t) b_true(x),
+                    sig = function(x) 0.05 * phi(x),
+                    alpha = 1.2, N = n, dt = n^(-d), seed = 2026)
+
+# Drift
+x_grid <- seq(min(sim$X), max(sim$X), length.out = 101)
+fit <- recursive_drift(sim$X, x_grid, a = a, d = d, c_h = 0.35)
+
+# Parameters of the noise
+x_left <- sim$X[-length(sim$X)]
+fit_left <- recursive_drift(sim$X, x_left, a = a, d = d, c_h = 0.35)
+res <- make_euler_residuals(sim$X, sim$dt, b_hat = fit_left$b_n, phi = phi)
+est <- estimate_stable_noise(res$H, sim$dt, method = "recursive")
+c(alpha = est$alpha, beta = est$beta, rho = est$rho)
+```
+
+See `vignette("EstimStableSDE")` for a complete walk-through.
+
+## Reference
+
+Dansou, N. Gc., Manou-Abi, S. M. and Slaoui, Y. Nonparametric recursive
+estimation for stable-driven stochastic differential equations. Preprint.
